@@ -12,8 +12,9 @@ def home(request):
 
 @staff_member_required(login_url='/admin/login/')
 def add_recipe(request):
+
     if request.method == 'POST':
-        form = RecipeForm(request.POST)
+        form = RecipeForm(request.POST, request.FILES)
 
         if form.is_valid():
             form.save()
@@ -25,6 +26,7 @@ def add_recipe(request):
 
 
 def recipe_list(request):
+
     recipes = Recipe.objects.all().order_by('-created_at')
 
     return render(
@@ -35,6 +37,7 @@ def recipe_list(request):
 
 
 def recipe_detail(request, recipe_id):
+
     recipe = get_object_or_404(Recipe, id=recipe_id)
 
     return render(
@@ -46,14 +49,20 @@ def recipe_detail(request, recipe_id):
 
 @staff_member_required(login_url='/admin/login/')
 def edit_recipe(request, recipe_id):
+
     recipe = get_object_or_404(Recipe, id=recipe_id)
 
     if request.method == 'POST':
-        form = RecipeForm(request.POST, instance=recipe)
+        form = RecipeForm(
+            request.POST,
+            request.FILES,
+            instance=recipe
+        )
 
         if form.is_valid():
             form.save()
             return redirect('recipe_detail', recipe_id=recipe.id)
+
     else:
         form = RecipeForm(instance=recipe)
 
@@ -66,6 +75,7 @@ def edit_recipe(request, recipe_id):
 
 @staff_member_required(login_url='/admin/login/')
 def delete_recipe(request, recipe_id):
+
     recipe = get_object_or_404(Recipe, id=recipe_id)
 
     if request.method == 'POST':
@@ -80,6 +90,7 @@ def delete_recipe(request, recipe_id):
 
 
 def search_recipe(request):
+
     query = request.GET.get('q', '').strip()
 
     recipes = Recipe.objects.filter(
@@ -94,6 +105,7 @@ def search_recipe(request):
 
 
 def filter_category(request):
+
     category = request.GET.get('category', '')
 
     recipes = Recipe.objects.filter(

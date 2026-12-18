@@ -1,35 +1,74 @@
+{% extends 'home/base.html' %}
 
-{% load static %}
+{% block title %}Home | Recipe Studio{% endblock %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Recipe Project</title>
-    <link rel="stylesheet" href="{% static 'home/style.css' %}">
-</head>
-<body>
+{% block content %}
 
-    <nav>
-        🍲 Recipe Project
-    </nav>
-   <div class="home-link">
-    <a href="{% url 'home' %}" class="btn">
-        🏠 Home
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="eyebrow">WELCOME TO RECIPE STUDIO</span>
+
+        <h1>
+            Discover the joy of
+            <span>cooking delicious food.</span>
+        </h1>
+
+        <p>
+            Explore delicious recipes, discover new flavors
+            and bring something special to your kitchen.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{% url 'recipe_list' %}" class="btn btn-primary">
+                Explore Recipes →
+            </a>
+
+            {% if user.is_staff %}
+                <a href="{% url 'add_recipe' %}" class="btn btn-outline">
+                    + Add Recipe
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>Fresh</strong>
+                <span>Food Ideas</span>
+            </div>
+
+            <div>
+                <strong>Easy</strong>
+                <span>Instructions</span>
+            </div>
+
+            <div>
+                <strong>Delicious</strong>
+                <span>Every Day</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000"
+            alt="Delicious healthy food"
+        >
+    </div>
+</section>
+
+<section class="welcome-section">
+    <span class="eyebrow">COOK SOMETHING AMAZING</span>
+    <h2>Your next favorite recipe is waiting.</h2>
+    <p>
+        Browse our collection and find inspiration
+        for your next meal.
+    </p>
+
+    <a href="{% url 'recipe_list' %}" class="btn btn-primary">
+        View All Recipes →
     </a>
-</div>
-    <section class="hero">
-        <h1>Discover Delicious Recipes!</h1>
+</section>
 
-        <p>Find, create and share your favorite recipes.</p>
-
-        <a href="{% url 'add_recipe' %}" class="btn">
-            Add Recipe
-        </a>
-
-        <a href="{% url 'recipe_list' %}" class="btn">
-            View All Recipes
-        </a>
-    </section>
-
-</body>
-</html>
+{% endblock %}

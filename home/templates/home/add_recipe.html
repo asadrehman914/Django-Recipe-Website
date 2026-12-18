@@ -1,39 +1,39 @@
+{% extends 'home/base.html' %}
 
-{% load static %}
+{% block title %}Add Recipe | Recipe Studio{% endblock %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Recipe</title>
-    <link rel="stylesheet" href="{% static 'home/style.css' %}">
-</head>
-<body>
+{% block content %}
 
-    <nav>🍲 Recipe Project</nav>
-    <div class="home-link">
-    <a href="{% url 'home' %}" class="btn">
-        🏠 Home
-    </a>
-</div>
-    <section class="form-container">
+<section class="form-page">
+
+    <div class="form-card">
+
+        <span class="eyebrow">SHARE YOUR CREATION</span>
 
         <h1>Add New Recipe</h1>
 
-        <form method="POST">
+        <p class="form-description">
+            Fill in the details below to add a delicious recipe.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
             {% csrf_token %}
 
             {{ form.as_p }}
 
-            <button type="submit" class="btn">
-                Save Recipe
+            <button type="submit" class="btn btn-primary btn-full">
+                Save Recipe →
             </button>
+
         </form>
 
-        <a href="{% url 'recipe_list' %}">
-            View All Recipes
+        <a href="{% url 'recipe_list' %}" class="back-link">
+            ← Back to Recipes
         </a>
 
-    </section>
+    </div>
 
-</body>
-</html>
+</section>
+
+{% endblock %}

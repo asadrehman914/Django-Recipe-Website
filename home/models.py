@@ -1,4 +1,5 @@
 
+
 from django.db import models
 
 
@@ -19,10 +20,14 @@ class Recipe(models.Model):
         default='Other'
     )
 
+    image = models.ImageField(
+        upload_to='recipes/',
+        blank=True,
+        null=True
+    )
+
     description = models.TextField()
-
     ingredients = models.TextField()
-
     instructions = models.TextField()
 
     cooking_time = models.PositiveIntegerField()

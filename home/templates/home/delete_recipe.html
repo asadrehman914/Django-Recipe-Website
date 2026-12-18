@@ -1,43 +1,41 @@
+{% extends 'home/base.html' %}
 
-{% load static %}
+{% block title %}Delete Recipe | Recipe Studio{% endblock %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Delete Recipe</title>
-    <link rel="stylesheet" href="{% static 'home/style.css' %}">
-</head>
-<body>
+{% block content %}
 
-    <nav>🍲 Recipe Project</nav>
-    <div class="home-link">
-    <a href="{% url 'home' %}" class="btn">
-        🏠 Home
-    </a>
-</div>
-    <section class="form-container">
+<section class="form-page">
 
-        <h1>Delete Recipe</h1>
+    <div class="form-card delete-card">
 
-        <p>
+        <span class="delete-icon">⚠️</span>
+
+        <h1>Delete Recipe?</h1>
+
+        <p class="form-description">
             Are you sure you want to delete
             <strong>{{ recipe.name }}</strong>?
         </p>
 
+        <p>This action cannot be undone.</p>
+
         <form method="POST">
+
             {% csrf_token %}
 
-            <button type="submit" class="btn delete-btn">
-                Yes, Delete
+            <button type="submit" class="btn btn-danger btn-full">
+                Yes, Delete Recipe
             </button>
 
         </form>
 
-        <a href="{% url 'recipe_detail' recipe.id %}">
+        <a href="{% url 'recipe_detail' recipe.id %}"
+           class="btn btn-outline btn-full">
             Cancel
         </a>
 
-    </section>
+    </div>
 
-</body>
-</html>
+</section>
+
+{% endblock %}

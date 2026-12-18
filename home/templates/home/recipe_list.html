@@ -1,46 +1,40 @@
+{% extends 'home/base.html' %}
 
-{% load static %}
+{% block title %}All Recipes | Recipe Studio{% endblock %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>All Recipes</title>
-    <link rel="stylesheet" href="{% static 'home/style.css' %}">
-</head>
-<body>
+{% block content %}
 
-    <nav>🍲 Recipe Project</nav>
-    <div class="home-link">
-    <a href="{% url 'home' %}" class="btn">
-        🏠 Home
-    </a>
-</div>
-    <section class="container">
+<section class="page-heading">
+    <span class="eyebrow">OUR COLLECTION</span>
+    <h1>Explore Recipes</h1>
+    <p>Find something delicious to cook today.</p>
+</section>
 
-        <h1>All Recipes</h1>
+<section class="container">
 
-        <!-- Search Form -->
-        <form method="GET" action="{% url 'search_recipe' %}" class="filter-form">
+    <div class="filter-panel">
+
+        <form method="GET" action="{% url 'search_recipe' %}"
+              class="search-form">
 
             <input
                 type="text"
                 name="q"
-                placeholder="Search recipes..."
+                placeholder="Search your favorite recipe..."
                 value="{{ query|default:'' }}"
             >
 
-            <button type="submit" class="btn">
+            <button type="submit" class="btn btn-primary">
                 Search
             </button>
 
         </form>
 
-        <!-- Category Filter -->
-        <form method="GET" action="{% url 'filter_category' %}" class="filter-form">
+        <form method="GET" action="{% url 'filter_category' %}"
+              class="category-form">
 
             <select name="category" required>
-
-                <option value="">Select Category</option>
+                <option value="">All Categories</option>
 
                 <option value="Breakfast"
                     {% if selected_category == 'Breakfast' %}selected{% endif %}>
@@ -61,59 +55,91 @@
                     {% if selected_category == 'Other' %}selected{% endif %}>
                     Other
                 </option>
-
             </select>
 
-            <button type="submit" class="btn">
+            <button type="submit" class="btn btn-secondary">
                 Filter
             </button>
 
         </form>
 
         <a href="{% url 'recipe_list' %}" class="reset-link">
-            Show All Recipes
+            Clear Filters
         </a>
 
-        <!-- Recipe List -->
-        <div class="recipe-list">
+    </div>
 
-            {% for recipe in recipes %}
+    <div class="section-heading">
+        <h2>Our Recipes</h2>
+        <span>{{ recipes|length }} Recipes Found</span>
+    </div>
 
-                <div class="recipe-card">
+    <div class="recipe-grid">
 
-                    <h2>
-                        <a href="{% url 'recipe_detail' recipe.id %}">
-                            {{ recipe.name }}
-                        </a>
-                    </h2>
+        {% for recipe in recipes %}
 
-                    <p>{{ recipe.description }}</p>
+        <article class="recipe-card">
 
-                    <p>
-                        <strong>Category:</strong>
-                        {{ recipe.category }}
-                    </p>
+            <a href="{% url 'recipe_detail' recipe.id %}"
+               class="recipe-card-image">
 
-                    <p>
-                        <strong>Cooking Time:</strong>
-                        {{ recipe.cooking_time }} minutes
-                    </p>
+                {% if recipe.image %}
+                    <img src="{{ recipe.image.url }}"
+                         alt="{{ recipe.name }}">
+                {% else %}
+                    <div class="image-placeholder">
+                        🍽️
+                    </div>
+                {% endif %}
+
+            </a>
+
+            <div class="recipe-card-content">
+
+                <span class="category-badge">
+                    {{ recipe.category }}
+                </span>
+
+                <h3>
+                    <a href="{% url 'recipe_detail' recipe.id %}">
+                        {{ recipe.name }}
+                    </a>
+                </h3>
+
+                <p>
+                    {{ recipe.description|truncatewords:18 }}
+                </p>
+
+                <div class="recipe-card-footer">
+
+                    <span>◷ {{ recipe.cooking_time }} min</span>
 
                     <a href="{% url 'recipe_detail' recipe.id %}">
-                        View Details
+                        View Recipe →
                     </a>
 
                 </div>
 
-            {% empty %}
+            </div>
 
-                <p>No recipes found.</p>
+        </article>
 
-            {% endfor %}
+        {% empty %}
 
+        <div class="empty-state">
+            <span>🍽️</span>
+            <h2>No Recipes Found</h2>
+            <p>Try another search or category.</p>
+
+            <a href="{% url 'recipe_list' %}" class="btn btn-primary">
+                Show All Recipes
+            </a>
         </div>
 
-    </section>
+        {% endfor %}
 
-</body>
-</html>
+    </div>
+
+</section>
+
+{% endblock %}

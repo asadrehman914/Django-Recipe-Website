@@ -1,36 +1,47 @@
+{% extends 'home/base.html' %}
 
-{% load static %}
+{% block title %}Edit Recipe | Recipe Studio{% endblock %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Recipe</title>
-    <link rel="stylesheet" href="{% static 'home/style.css' %}">
-</head>
-<body>
+{% block content %}
 
-    <nav>🍲 Recipe Project</nav>
-    <div class="home-link">
-    <a href="{% url 'home' %}" class="btn">
-        🏠 Home
-    </a>
-</div>
-    <section class="form-container">
+<section class="form-page">
+
+    <div class="form-card">
+
+        <span class="eyebrow">UPDATE YOUR RECIPE</span>
 
         <h1>Edit Recipe</h1>
 
-        <form method="POST">
+        <p class="form-description">
+            Update the recipe information below.
+        </p>
+
+        {% if recipe.image %}
+            <p>Current Recipe Image:</p>
+
+            <img src="{{ recipe.image.url }}"
+                 alt="{{ recipe.name }}"
+                 class="current-image">
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
             {% csrf_token %}
 
             {{ form.as_p }}
 
-            <button type="submit" class="btn">
-                Update Recipe
+            <button type="submit" class="btn btn-primary btn-full">
+                Update Recipe →
             </button>
 
         </form>
 
-    </section>
+        <a href="{% url 'recipe_detail' recipe.id %}" class="back-link">
+            ← Cancel
+        </a>
 
-</body>
-</html>
+    </div>
+
+</section>
+
+{% endblock %}

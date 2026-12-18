@@ -1,56 +1,72 @@
+{% extends 'home/base.html' %}
 
-{% load static %}
+{% block title %}{{ recipe.name }} | Recipe Studio{% endblock %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{{ recipe.name }}</title>
-    <link rel="stylesheet" href="{% static 'home/style.css' %}">
-</head>
-<body>
+{% block content %}
 
-    <nav>🍲 Recipe Project</nav>
-    <div class="home-link">
-    <a href="{% url 'home' %}" class="btn">
-        🏠 Home
-    </a>
-</div>
-    <section class="form-container">
+<section class="detail-container">
 
-        <h1>{{ recipe.name }}</h1>
-
-        <h2>Description</h2>
-        <p>{{ recipe.description }}</p>
-
-        <h2>Category</h2>
-        <p>{{ recipe.category }}</p>
-
-        <h2>Ingredients</h2>
-        <p>{{ recipe.ingredients|linebreaks }}</p>
-
-        <h2>Instructions</h2>
-        <p>{{ recipe.instructions|linebreaks }}</p>
-
-        <h2>Cooking Time</h2>
-        <p>{{ recipe.cooking_time }} minutes</p>
-
-        {% if user.is_staff %}
-
-    <a href="{% url 'edit_recipe' recipe.id %}">
-        Edit Recipe
+    <a href="{% url 'recipe_list' %}" class="back-link">
+        ← Back to Recipes
     </a>
 
-    <a href="{% url 'delete_recipe' recipe.id %}">
-        Delete Recipe
-    </a>
+    <div class="detail-card">
 
-{% endif %}
+        {% if recipe.image %}
+            <img src="{{ recipe.image.url }}"
+                 alt="{{ recipe.name }}"
+                 class="detail-image">
+        {% endif %}
 
-        <a href="{% url 'recipe_list' %}">
-            Back to Recipes
-        </a>
+        <div class="detail-content">
 
-    </section>
+            <span class="category-badge">
+                {{ recipe.category }}
+            </span>
 
-</body>
-</html>
+            <h1>{{ recipe.name }}</h1>
+
+            <p class="detail-description">
+                {{ recipe.description }}
+            </p>
+
+            <div class="detail-meta">
+                <span>◷ {{ recipe.cooking_time }} Minutes</span>
+                <span>Category: {{ recipe.category }}</span>
+            </div>
+
+            <div class="detail-section">
+                <h2>Ingredients</h2>
+                <p>{{ recipe.ingredients|linebreaks }}</p>
+            </div>
+
+            <div class="detail-section">
+                <h2>Cooking Instructions</h2>
+                <p>{{ recipe.instructions|linebreaks }}</p>
+            </div>
+
+            {% if user.is_staff %}
+
+            <div class="admin-actions">
+
+                <a href="{% url 'edit_recipe' recipe.id %}"
+                   class="btn btn-primary">
+                    Edit Recipe
+                </a>
+
+                <a href="{% url 'delete_recipe' recipe.id %}"
+                   class="btn btn-danger">
+                    Delete Recipe
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

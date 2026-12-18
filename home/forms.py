@@ -11,6 +11,7 @@ class RecipeForm(forms.ModelForm):
         fields = [
             'name',
             'category',
+            'image',
             'description',
             'ingredients',
             'instructions',
@@ -18,13 +19,7 @@ class RecipeForm(forms.ModelForm):
         ]
 
         widgets = {
-            'description': forms.Textarea(attrs={
-                'rows': 3
-            }),
-            'ingredients': forms.Textarea(attrs={
-                'rows': 4
-            }),
-            'instructions': forms.Textarea(attrs={
-                'rows': 5
-            }),
+            'description': forms.Textarea(attrs={'rows': 3}),
+            'ingredients': forms.Textarea(attrs={'rows': 4}),
+            'instructions': forms.Textarea(attrs={'rows': 5}),
         }
