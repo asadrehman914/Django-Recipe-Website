@@ -1,0 +1,35 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Project</title>
+    <link rel="stylesheet" href="{% static 'home/style.css' %}">
+</head>
+<body>
+
+    <nav>
+        🍲 Recipe Project
+    </nav>
+   <div class="home-link">
+    <a href="{% url 'home' %}" class="btn">
+        🏠 Home
+    </a>
+</div>
+    <section class="hero">
+        <h1>Discover Delicious Recipes!</h1>
+
+        <p>Find, create and share your favorite recipes.</p>
+
+        <a href="{% url 'add_recipe' %}" class="btn">
+            Add Recipe
+        </a>
+
+        <a href="{% url 'recipe_list' %}" class="btn">
+            View All Recipes
+        </a>
+    </section>
+
+</body>
+</html>

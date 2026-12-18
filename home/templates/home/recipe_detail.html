@@ -1,0 +1,56 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ recipe.name }}</title>
+    <link rel="stylesheet" href="{% static 'home/style.css' %}">
+</head>
+<body>
+
+    <nav>🍲 Recipe Project</nav>
+    <div class="home-link">
+    <a href="{% url 'home' %}" class="btn">
+        🏠 Home
+    </a>
+</div>
+    <section class="form-container">
+
+        <h1>{{ recipe.name }}</h1>
+
+        <h2>Description</h2>
+        <p>{{ recipe.description }}</p>
+
+        <h2>Category</h2>
+        <p>{{ recipe.category }}</p>
+
+        <h2>Ingredients</h2>
+        <p>{{ recipe.ingredients|linebreaks }}</p>
+
+        <h2>Instructions</h2>
+        <p>{{ recipe.instructions|linebreaks }}</p>
+
+        <h2>Cooking Time</h2>
+        <p>{{ recipe.cooking_time }} minutes</p>
+
+        {% if user.is_staff %}
+
+    <a href="{% url 'edit_recipe' recipe.id %}">
+        Edit Recipe
+    </a>
+
+    <a href="{% url 'delete_recipe' recipe.id %}">
+        Delete Recipe
+    </a>
+
+{% endif %}
+
+        <a href="{% url 'recipe_list' %}">
+            Back to Recipes
+        </a>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Recipe</title>
+    <link rel="stylesheet" href="{% static 'home/style.css' %}">
+</head>
+<body>
+
+    <nav>🍲 Recipe Project</nav>
+    <div class="home-link">
+    <a href="{% url 'home' %}" class="btn">
+        🏠 Home
+    </a>
+</div>
+    <section class="form-container">
+
+        <h1>Add New Recipe</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn">
+                Save Recipe
+            </button>
+        </form>
+
+        <a href="{% url 'recipe_list' %}">
+            View All Recipes
+        </a>
+
+    </section>
+
+</body>
+</html>
